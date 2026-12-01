@@ -1,1 +1,7 @@
 # Advent of Code
+
+Advent of Code is an annual programming event featuring daily Christmas-themed coding puzzles throughout December.
+
+This repository documents my AoC journey, including solutions, problem-solving expeirneces, and reflections as I challenge myself to solve puzzles independently and strengthen my programming skills.
+
+![Advent of Code](assets/AoC_banner.jpeg)
