@@ -1,4 +1,4 @@
-# Advent of Code
+# Advent of Code Challenge
 
 Advent of Code is an annual programming event featuring daily Christmas-themed coding puzzles throughout December.
 
