@@ -6,6 +6,16 @@ This repository documents my AoC journey, including solutions, problem-solving e
 
 ![Advent of Code](assets/AoC_banner.jpeg)
 
+## Language
+
+- Python
+
 ## Learning Approach
 
 I aim to solve puzzles independently, using documentation, research,discussion boards, examples, and experimentation along the way.
+
+## Learning Materials
+
+I organize learning materials by day, documenting useful concepts and techniques worth revisiting from solving the puzzles.
+
+[Learning Materials](learning-materials)
