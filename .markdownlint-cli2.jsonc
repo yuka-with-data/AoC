@@ -1,6 +1,12 @@
 {
+  "gitignore": true,
+  "globs": [
+    "**/*.md"
+  ],
   "config": {
-    // Disable rules that do not fit project style.
-    "MD013": false
+    // Don't enforce maximum line length.
+    "MD013": false,
+    // Disable numbered list indentation rule.
+    "MD029": false
   }
 }
