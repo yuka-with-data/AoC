@@ -1,3 +1,4 @@
 **/input-*
 **/input.txt
 .vscode/
+node_modules/
