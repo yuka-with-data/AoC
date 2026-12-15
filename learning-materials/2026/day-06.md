@@ -100,4 +100,3 @@ def bfs(start):
 ## 3. Problem-Solving Takeaway
 
 Explore the data structure first, identify useful patterns, and break the problem into smaller pieces before implementing the solution.
-
