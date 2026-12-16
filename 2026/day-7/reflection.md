@@ -1,0 +1,3 @@
+# Reflection
+
+Day 7 was definitely one of the most challenging puzzles so far, taking me over three days to solve. However, I genuinely enjoyed the process of breaking a complex problem into smaller pieces, creating functions, building the logic step by step, and eventually bringing everything together. It reminded me that problem-solving, whether in programming or other areas, is rarely about finding an immediate answer. Sometimes progress means taking a step back, reconsidering an assumption, or approaching a problem from a different angle. Getting the correct answer after all that effort made the experience especially rewarding.
