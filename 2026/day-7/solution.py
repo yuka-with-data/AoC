@@ -109,8 +109,8 @@ while to_explore:
         elif loc_info[0] == 'at':
             pass
 
-print("Explored locations:", len(explored))
-print("Missing locations:", explored - locations.keys())
+#print("Explored locations:", len(explored))
+#print("Missing locations:", explored - locations.keys())
 
 # Coordinate calculation loop
 
@@ -118,7 +118,7 @@ coordinates = {}
 
 while len(coordinates) < len(explored):
 
-    print("Resolved:", len(coordinates), "/", len(explored))
+    #print("Resolved:", len(coordinates), "/", len(explored))
     progress = False
 
     for loc in explored:
@@ -169,5 +169,155 @@ while len(coordinates) < len(explored):
         print("No more progress possible.")
         break
 
-print("Resolved locations:", len(coordinates))
-print("SHOVEL Location:", coordinates["SHOVEL"])
+#print("Resolved locations:", len(coordinates))
+#print("SHOVEL Location:", coordinates["SHOVEL"])
+
+
+# -----------------------------------------
+#              PART 2
+# -----------------------------------------
+
+from sympy import symbols, linsolve, sympify
+
+# Load the input data
+with open("input-1.txt") as file:
+    data = file.read().splitlines()
+
+def parse_instruction(string):
+    """
+    Parse three instruction patterns:
+    - X is at 123,456
+    - Y is -2,+8 from X
+    - Z is between X and Y
+    """
+
+    if "is at" in string:
+        st = string.split("is at")
+        location = st[0].strip()
+        xy = st[1].strip().split(",")
+
+        x = int(xy[0])
+        y = int(xy[1])
+
+        return ("at", location, x, y)
+
+    elif "from" in string:
+        st = string.split("from")
+        from_location = st[1].strip()
+        coordinates = st[0].strip().split("is")
+        location = coordinates[0].strip()
+        xy = coordinates[1].strip().split(",")
+
+        x = int(xy[0])
+        y = int(xy[1])
+
+        return ("from", location, x, y, from_location)
+
+    elif "between" in string:
+        st = string.split("is between")
+        location = st[0].strip()
+        xy = st[1].strip().split("and")
+
+        first = xy[0].strip()
+        second = xy[1].strip()
+
+        return ("between", location, first, second)
+
+# Build location dictionary
+locations = defaultdict(list)
+
+for row in data:
+    parsed = parse_instruction(row)
+
+    key = parsed[1]
+    value = (parsed[0],) + parsed[2:]
+
+    locations[key].append(value)
+
+# Collect every location, including referenced locations
+all_locations = set(locations)
+
+for instruction_list in locations.values():
+    for instruction in instruction_list:
+
+        if instruction[0] == "from":
+            all_locations.add(instruction[3])
+
+        elif instruction[0] == "between":
+            all_locations.add(instruction[1])
+            all_locations.add(instruction[2])
+
+# Create two symbolic variables for each location
+names = sorted(all_locations)
+
+location_symbols = {}
+
+for i, name in enumerate(names):
+    x, y = symbols(f"x_{i} y_{i}")
+    location_symbols[name] = (x, y)
+
+
+# Build the system of equations
+equations = []
+
+for location, instruction_list in locations.items():
+
+    loc_x, loc_y = location_symbols[location]
+
+    for instruction in instruction_list:
+
+        if instruction[0] == "at":
+            _, x, y = instruction
+
+            equations.append(loc_x - x)
+            equations.append(loc_y - y)
+
+        elif instruction[0] == "from":
+            _, x_offset, y_offset, reference = instruction
+
+            ref_x, ref_y = location_symbols[reference]
+
+            equations.append(loc_x - ref_x - x_offset)
+            equations.append(loc_y - ref_y - y_offset)
+
+        elif instruction[0] == "between":
+            _, first, second = instruction
+
+            first_x, first_y = location_symbols[first]
+            second_x, second_y = location_symbols[second]
+
+            equations.append(2 * loc_x - first_x - second_x)
+            equations.append(2 * loc_y - first_y - second_y)
+
+
+# Solve all equations simultaneously
+variables = [
+    symbol
+    for name in names
+    for symbol in location_symbols[name]
+]
+
+solutions = linsolve(equations, variables)
+
+if not solutions:
+    print("No solution found.")
+
+else:
+    solution = next(iter(solutions))
+
+    # Retrieve the coordinates of X
+    x_symbol, y_symbol = location_symbols["X"]
+
+    x_index = variables.index(x_symbol)
+    y_index = variables.index(y_symbol)
+
+    x_coordinate = sympify(solution[x_index])
+    y_coordinate = sympify(solution[y_index])
+
+    # Check whether X has a unique solution
+    if x_coordinate.free_symbols or y_coordinate.free_symbols:
+        print("X is not uniquely determined.")
+        print("X:", x_coordinate, y_coordinate)
+
+    else:
+        print("X Location:", x_coordinate, y_coordinate)
